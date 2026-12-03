@@ -3,7 +3,6 @@ package utils
 import (
 	"os"
 	"reflect"
-	"slices"
 	"strings"
 )
 
@@ -42,14 +41,13 @@ func Contains(items interface{}, item interface{}) bool {
 	kind := arrV.Kind()
 
 	if kind == reflect.Slice {
-		return slices.Index(items.([]interface{}), item) != -1
-		/*for i := 0; i < arrV.Len(); i++ {
+		for i := 0; i < arrV.Len(); i++ {
 			// XXX - panics if slice element points to an unexported struct field
 			// see https://golang.org/pkg/reflect/#Value.Interface
 			if arrV.Index(i).Interface() == item {
 				return true
 			}
-		}*/
+		}
 	}
 	return false
 }
